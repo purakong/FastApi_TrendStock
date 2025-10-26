@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fast TrendStock - Stock Chart Viewer</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>📈 Fast TrendStock</h1>
+            </div>
+            
+            <!-- Country Selection -->
+            <div class="control-group">
+                <label for="countrySelect">Country</label>
+                <select id="countrySelect">
+                    <option value="usa">🇺🇸 USA</option>
+                    <option value="kor">🇰🇷 Korea</option>
+                    <option value="jap">🇯🇵 Japan</option>
+                    <option value="germany">🇩🇪 Germany</option>
+                </select>
+            </div>
+            
+            <!-- Search -->
+            <div class="control-group">
+                <input type="text" id="stockSearch" placeholder="Search stocks...">
+            </div>
+            
+            <!-- Filters Section -->
+            <div class="filters-section">
+                <h3>Filters</h3>
+                <div id="filterControls" class="filter-controls">
+                    <label><input type="checkbox" id="filterNewHigh"> New High (20d)</label>
+                    <label><input type="checkbox" id="filter52WeekHigh"> 52-Week High</label>
+                    <label><input type="checkbox" id="filterVolumeSpike"> Volume Spike</label>
+                    <label><input type="checkbox" id="filterVWMASorted"> VWMA Sorted</label>
+                    <label><input type="checkbox" id="filterSMASorted"> SMA Sorted</label>
+                </div>
+                <div class="filter-buttons">
+                    <button id="applyFiltersBtn" class="btn btn-primary">Apply Filters</button>
+                    <button id="clearFiltersBtn" class="btn btn-secondary">Clear</button>
+                </div>
+            </div>
+            
+            <!-- Stock List -->
+            <div class="stock-list" id="stockList">
+                <!-- Stock items will be dynamically loaded -->
+            </div>
+            
+            <!-- Watchlists -->
+            <div class="watchlists-section">
+                <h3>Watchlists</h3>
+                <div id="watchlistsList">
+                    <!-- Watchlist items will be dynamically loaded -->
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="chart-header">
+                <div class="stock-info">
+                    <h2 id="currentSymbol">-</h2>
+                    <span id="currentName">Select a stock</span>
+                </div>
+                <div class="controls">
+                    <select id="periodSelect">
+                        <option value="1mo">1 Month</option>
+                        <option value="3mo">3 Months</option>
+                        <option value="6mo">6 Months</option>
+                        <option value="1y" selected>1 Year</option>
+                        <option value="2y">2 Years</option>
+                        <option value="5y">5 Years</option>
+                    </select>
+                    <button id="refreshBtn" class="btn">🔄 Refresh</button>
+                </div>
+            </header>
+            
+            <!-- Indicators Panel -->
+            <div class="indicators-panel">
+                <h3>Technical Indicators</h3>
+                <div class="indicator-controls">
+                    <label><input type="checkbox" id="showVWMA"> VWMA (50,150,200)</label>
+                    <label><input type="checkbox" id="showSMA"> SMA (50,150,200)</label>
+                    <label><input type="checkbox" id="showSupertrend"> SuperTrend</label>
+                    <label><input type="checkbox" id="showSqueeze"> Squeeze Momentum</label>
+                    <label><input type="checkbox" id="showNewHigh"> New High</label>
+                </div>
+            </div>
+            
+            <!-- Chart Container -->
+            <div id="chartContainer" class="chart-container">
+                <div class="no-data">Select a stock to view chart</div>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Loading Indicator -->
+    <div id="loadingIndicator" class="loading-overlay">
+        <div class="spinner"></div>
+        <p id="loadingMessage">Loading...</p>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/chart.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

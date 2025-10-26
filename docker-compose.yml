@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  # FastAPI Backend with Frontend
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: trendstock-app
+    ports:
+      - "8000:8000"
+    volumes:
+      # 데이터 영속성을 위한 볼륨 마운트
+      - ./datas:/app/datas
+      - ./cache:/app/cache
+      - ./logs:/app/logs
+    environment:
+      - PYTHONPATH=/app
+      - ENVIRONMENT=production
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+    env_file:
+      - .env
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/v1/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - trendstock-network
+
+networks:
+  trendstock-network:
+    driver: bridge
+
+volumes:
+  datas:
+  cache:
+  logs:
